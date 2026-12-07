@@ -1,38 +1,19 @@
 # LeetCode Practice
 
-My LeetCode solutions in Java, written and explained by me, grouped by the pattern behind each problem.
+My LeetCode solutions in Java, written by me and explained in my own words.
 
-Every solution starts with a short note: the key idea in my own words, its time and space complexity, and what tripped me up. CI compiles every solution on each push.
+Every accepted submission syncs here automatically, in its own folder with the problem statement. The note at the top of each solution gives the pattern, the key idea, its time and space complexity and what tripped me up. On every push, CI compiles each solution and rebuilds the index below.
 
 ## Progress
 
-| Pattern | Solved |
-|---|:---:|
-| [Arrays & Hashing](arrays-and-hashing) | 0 |
-| [Two Pointers](two-pointers) | 0 |
-| [Sliding Window](sliding-window) | 0 |
-| [Stack](stack) | 0 |
-| [Binary Search](binary-search) | 0 |
-| [Linked List](linked-list) | 0 |
-| [Trees](trees) | 0 |
-| [Graphs](graphs) | 0 |
-| [Heaps](heaps) | 0 |
-| [Backtracking](backtracking) | 0 |
-| [Dynamic Programming](dynamic-programming) | 0 |
-| [Greedy & Intervals](greedy-and-intervals) | 0 |
-| [Math & Bits](math-and-bits) | 0 |
-| **Total** | **0** |
+<!-- index:start -->
+**0 solved**: 0 Easy · 0 Medium · 0 Hard
 
-## Solutions
+Nothing synced yet. The first accepted submission will show up here.
+<!-- index:end -->
 
-| # | Problem | Difficulty | Pattern | Solution |
-|---:|---|---|---|---|
-| | | | | |
+## How it works
 
-## Adding a solution
-
-1. Copy [`template/Solution.java`](template/Solution.java) into the pattern's folder, named after the problem, for example `two-pointers/0011-container-with-most-water.java`.
-2. Paste your accepted code and fill in the note at the top.
-3. Add a row to the **Solutions** table and update the count in **Progress**.
-4. Optionally run `scripts/check.sh` to compile everything locally (needs Java 21).
-5. Commit with the problem's name, for example `Add 11. Container With Most Water`.
+1. I solve a problem on LeetCode, with a short note at the top of my code ([template](template/Solution.java)).
+2. When the submission is accepted, the LeetSync browser extension commits it here as `<number>-<slug>/`.
+3. The [CI workflow](.github/workflows/ci.yml) compiles every solution with `scripts/check.sh` and regenerates this README with `scripts/build_readme.py`.

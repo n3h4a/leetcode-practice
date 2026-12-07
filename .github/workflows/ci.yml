@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   compile:
@@ -15,3 +16,28 @@ jobs:
           java-version: "21"
       - name: Compile every solution
         run: scripts/check.sh
+
+  index:
+    # LeetSync pushes two commits per problem; let only the latest rebuild run.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: index-${{ github.ref }}
+      cancel-in-progress: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the README index
+        run: python3 scripts/build_readme.py
+      - name: Commit if it changed
+        run: |
+          git add README.md scripts/topics.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=n3h4a -c user.email=nehakaramchandani2005@gmail.com \
+            commit -m "Update the solutions index"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
